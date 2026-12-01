@@ -4,6 +4,21 @@ A full-stack golf pick'em league tracker — live PGA Tour scores, snake drafts,
 automatic money tracking, and shareable leagues. Built with Next.js 14
 (App Router) + Supabase, deployed on Vercel.
 
+## MAX READ HERE FOR THE README
+
+Want to run your own copy to poke at? About five minutes:
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. SQL Editor → paste [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
+3. `cp .env.example .env.local` and fill in the three values from
+   **Settings → API** in your project.
+4. `npm install && npm run dev`, open <http://localhost:3000>, and
+   **Create a league**. Sign in with your email — Supabase emails you the
+   code. (Its built-in mailer only allows a few emails per hour, which is
+   plenty for one person.)
+
+The sections below cover the same steps in more detail, plus deploying.
+
 ## Features
 
 - **Multi-league**: create a league, share an invite link (`/join/CODE`), and
@@ -28,21 +43,6 @@ automatic money tracking, and shareable leagues. Built with Next.js 14
 - **Past-season import**: paste the money ledger from an old spreadsheet to
   get season-by-season money. Imported seasons are money-only so they can't
   double-count the all-time finish and cut totals.
-
-## Quick start (local tinkering)
-
-Want to run your own copy to poke at? About five minutes:
-
-1. Create a free project at [supabase.com](https://supabase.com).
-2. SQL Editor → paste [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
-3. `cp .env.example .env.local` and fill in the three values from
-   **Settings → API** in your project.
-4. `npm install && npm run dev`, open <http://localhost:3000>, and
-   **Create a league**. Sign in with your email — Supabase emails you the
-   code. (Its built-in mailer only allows a few emails per hour, which is
-   plenty for one person.)
-
-The sections below cover the same steps in more detail, plus deploying.
 
 ## Setup
 
