@@ -7,6 +7,7 @@
 //
 // Options:  --region <aws-region>   (default us-east-1)
 //           --name <project-name>   (default fore-picks-dev)
+//           --no-seed               start with an empty database (no league history)
 //           --no-dev                set up only, don't start the app
 import { spawn, spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
@@ -28,6 +29,7 @@ const flag = (name, fallback) => {
 const region = flag('region', 'us-east-1')
 const projectName = flag('name', 'fore-picks-dev')
 const startDev = !args.includes('--no-dev')
+const loadSeed = !args.includes('--no-seed')
 
 const step = (msg) => console.log(`\n▸ ${msg}`)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -199,6 +201,17 @@ function applySchema(ref) {
     )
   }
   console.log('  Done.')
+
+  if (!loadSeed) return
+  step('Loading the real league history (supabase/seed.sql)')
+  const seed = supabase(['db', 'query', `--remote=${ref}`, '--yes', '--file', 'supabase/seed.sql'])
+  if (seed.ok) {
+    console.log('  Done — see it at http://localhost:3000/view/EAGLE1 once the app is running.')
+  } else {
+    // Not fatal: the app works without it.
+    console.log(`  Skipped — it did not load:\n${(seed.stderr || seed.stdout).trim()}`)
+    console.log(`  To add it later, paste supabase/seed.sql into https://supabase.com/dashboard/project/${ref}/sql/new`)
+  }
 }
 
 function writeEnv(ref, dbPassword) {
