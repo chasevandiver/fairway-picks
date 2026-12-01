@@ -10,7 +10,7 @@ Want to run your own copy to poke at? About five minutes:
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. SQL Editor → paste [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
-3. `cp .env.example .env.local` and fill in the three values from
+3. In the repo, `cd fairway-picks`, then `cp .env.example .env.local` and fill in the three values from
    **Settings → API** in your project.
 4. `npm install && npm run dev`, open <http://localhost:3000>, and
    **Create a league**. Sign in with your email — Supabase emails you the
