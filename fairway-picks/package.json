@@ -9,7 +9,8 @@
     "lint": "next lint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "schema:build": "node scripts/build-schema.mjs"
+    "schema:build": "node scripts/build-schema.mjs",
+    "setup": "node scripts/setup.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.44.4",
