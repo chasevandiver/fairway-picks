@@ -4,6 +4,21 @@ A full-stack golf pick'em league tracker — live PGA Tour scores, snake drafts,
 automatic money tracking, and shareable leagues. Built with Next.js 14
 (App Router) + Supabase, deployed on Vercel.
 
+## MAX READ HERE FOR THE README
+
+Want to run your own copy to poke at? About five minutes:
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. SQL Editor → paste [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
+3. In the repo, `cd fairway-picks`, then `cp .env.example .env.local` and fill in the three values from
+   **Settings → API** in your project.
+4. `npm install && npm run dev`, open <http://localhost:3000>, and
+   **Create a league**. Sign in with your email — Supabase emails you the
+   code. (Its built-in mailer only allows a few emails per hour, which is
+   plenty for one person.)
+
+The sections below cover the same steps in more detail, plus deploying.
+
 ## Features
 
 - **Multi-league**: create a league, share an invite link (`/join/CODE`), and
@@ -34,12 +49,11 @@ automatic money tracking, and shareable leagues. Built with Next.js 14
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com) (free tier works).
-2. In the SQL editor, run the migrations in `supabase/migrations/` **in
-   order**: `001` → `002` → `003` → `005` → `006` → `007` → `008` → `009` →
-   `010` → `011` → `012`.
-   (`004` is a guarded one-time repair — skip it; it aborts if run.)
-   For `006`, `008`, and `009`, run the matching scripts in
-   `supabase/verification/` before and after and compare the output.
+2. In the **SQL Editor**, paste the whole of
+   [`supabase/schema.sql`](supabase/schema.sql) and click **Run**. That one
+   file builds every table, policy, and function for a fresh project.
+   (Upgrading an existing database instead? See
+   [Upgrading an existing database](#upgrading-an-existing-database).)
 3. In **Auth → Providers → Email**, enable email OTP sign-in.
 4. Recommended (so infrequent players stay signed in between tournaments):
    in **Auth → Sessions**, leave "Inactivity timeout" disabled and keep
@@ -72,6 +86,17 @@ Open the site → **Create a league** → sign in with your email → share the
 invite link with your group. The creator is the league's commissioner and
 gets the Admin tab (activate tournaments, finalize results, edit rules and
 the invite code).
+
+## Upgrading an existing database
+
+`schema.sql` is only for new, empty projects. For a database that already has
+data, run the new files in `supabase/migrations/` in order instead. `004` is a
+guarded one-time repair — skip it; it aborts if run. For `006`, `008`, and
+`009`, run the matching scripts in `supabase/verification/` before and after
+and compare the output.
+
+After adding a migration, run `npm run schema:build` to regenerate
+`schema.sql`.
 
 ## Development
 
@@ -116,7 +141,8 @@ fairway-picks/
 │       ├── founding.ts           # Founding-league constants
 │       └── apiAuth.ts            # Bearer-token auth for API routes
 ├── supabase/
-│   ├── migrations/               # 001–010, run in order
+│   ├── schema.sql                # One-paste setup for a fresh project (generated)
+│   ├── migrations/               # 001–012, for upgrading an existing database
 │   ├── verification/             # Pre/postflight checks for risky migrations
 │   └── rollback/                 # Rollbacks (run in reverse order)
 └── .github/workflows/ci.yml     # typecheck + lint + test + build

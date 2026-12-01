@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "schema:build": "node scripts/build-schema.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.44.4",
