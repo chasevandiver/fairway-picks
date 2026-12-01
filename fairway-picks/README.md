@@ -6,18 +6,39 @@ automatic money tracking, and shareable leagues. Built with Next.js 14
 
 ## MAX READ HERE FOR THE README
 
-Want to run your own copy to poke at? About five minutes:
+Want to run your own copy to poke at? One command (needs
+[Node.js](https://nodejs.org) 18 or newer):
+
+```bash
+cd fairway-picks
+npm run setup
+```
+
+It opens your browser to sign in to Supabase (a free account is fine), then
+creates a project, builds the database, writes `.env.local`, and starts the
+app. When it finishes, open <http://localhost:3000>, click **Create a
+league**, and sign in with your email — Supabase emails you the code. (Its
+built-in mailer only allows a few emails per hour, which is plenty for one
+person.)
+
+It also loads the league's real 2026 history from
+[`supabase/seed.sql`](supabase/seed.sql) — 11 tournaments with every pick,
+result, and the season money (player names only, no accounts or emails). See
+it at <http://localhost:3000/view/EAGLE1>, or join that league at
+`/join/EAGLE1`. Add `-- --no-seed` to the command to start empty instead.
+
+It is safe to re-run if anything goes wrong partway. After the first time,
+start the app with `npm run dev`.
+
+**If the script fails,** do it by hand instead:
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. SQL Editor → paste [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
-3. In the repo, `cd fairway-picks`, then `cp .env.example .env.local` and fill in the three values from
+3. Optional, for the real league history: paste
+   [`supabase/seed.sql`](supabase/seed.sql) the same way and **Run**.
+4. `cp .env.example .env.local` and fill in the three values from
    **Settings → API** in your project.
-4. `npm install && npm run dev`, open <http://localhost:3000>, and
-   **Create a league**. Sign in with your email — Supabase emails you the
-   code. (Its built-in mailer only allows a few emails per hour, which is
-   plenty for one person.)
-
-The sections below cover the same steps in more detail, plus deploying.
+5. `npm install && npm run dev`.
 
 ## Features
 
@@ -142,6 +163,7 @@ fairway-picks/
 │       └── apiAuth.ts            # Bearer-token auth for API routes
 ├── supabase/
 │   ├── schema.sql                # One-paste setup for a fresh project (generated)
+│   ├── seed.sql                  # Real 2026 league history (optional, run after schema.sql)
 │   ├── migrations/               # 001–012, for upgrading an existing database
 │   ├── verification/             # Pre/postflight checks for risky migrations
 │   └── rollback/                 # Rollbacks (run in reverse order)
